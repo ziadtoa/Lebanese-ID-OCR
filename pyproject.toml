@@ -1,0 +1,47 @@
+[project]
+name = "lb-id-ocr"
+version = "0.1.0"
+description = "OCR pipeline for the front side of modern (post-2016) Lebanese national ID cards."
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "paddleocr>=3.5,<4",
+    # GPU build (CUDA 11.8, cuDNN 8.9 wired via scripts/install_cudnn.py).
+    # To switch back to CPU: change this line to `paddlepaddle==3.3.0`, flip
+    # the index URL below from cu118/ to cpu/, and change [tool.uv.sources]
+    # from `paddlepaddle-gpu` to `paddlepaddle`.
+    "paddlepaddle-gpu==3.3.1",
+    "opencv-python>=4.9",
+    "pymupdf>=1.24",
+    "pillow>=10",
+    "numpy>=1.26,<2",
+    "pydantic>=2.7",
+    "fastapi>=0.136.1",
+    "uvicorn[standard]>=0.47.0",
+    "python-multipart>=0.0.28",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "lb_id_ocr"
+module-root = "src"
+
+[[tool.uv.index]]
+name = "paddle-gpu"
+url = "https://www.paddlepaddle.org.cn/packages/stable/cu118/"
+explicit = true
+
+[tool.uv.sources]
+paddlepaddle-gpu = { index = "paddle-gpu" }
+
+# Restrict resolution to Windows x64 — the only platform the GPU wheel exists
+# for in our setup. Without this uv tries to resolve a darwin wheel and fails.
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

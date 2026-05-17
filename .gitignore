@@ -1,0 +1,33 @@
+# Sensitive / out-of-tree: never commit
+samples/
+debug_samples/
+*.zip
+batch_output*.txt
+batch_gpu*.txt
+resp.json
+server.log
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+wheels/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local env overrides
+.env
+.env.local
